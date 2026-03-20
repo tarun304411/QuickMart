@@ -1,0 +1,233 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="page-title mb-0">Overview</h1>
+
+</div>
+
+<!-- KPI Cards -->
+<div class="row g-4 mb-5">
+    <!-- Total Revenue -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="saas-card h-100 position-relative overflow-hidden">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <p class="text-muted fw-medium mb-1" style="font-size: 0.875rem;">Total Revenue</p>
+                    <h3 class="fw-bold text-dark mb-0">₹@ViewBag.TotalRevenue.ToString("N2")</h3>
+                </div>
+                <div class="flex-shrink-0 bg-primary bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-dollar-sign text-primary fs-5"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-trend-up me-1"></i> 12.5%</span>
+                <span class="text-muted ms-2" style="font-size: 0.75rem;">vs last month</span>
+            </div>
+            <div class="position-absolute bottom-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, #4f46e5 0%, #818cf8 100%);"></div>
+        </div>
+    </div>
+    <!-- Total Orders -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="saas-card h-100 position-relative overflow-hidden">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <p class="text-muted fw-medium mb-1" style="font-size: 0.875rem;">Total Orders</p>
+                    <h3 class="fw-bold text-dark mb-0">@ViewBag.TotalOrders</h3>
+                </div>
+                <div class="flex-shrink-0 bg-success bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-cart-shopping text-success fs-5"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-trend-up me-1"></i> 8.2%</span>
+                <span class="text-muted ms-2" style="font-size: 0.75rem;">vs last month</span>
+            </div>
+            <div class="position-absolute bottom-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, #10b981 0%, #34d399 100%);"></div>
+        </div>
+    </div>
+    <!-- Total Customers -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="saas-card h-100 position-relative overflow-hidden">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <p class="text-muted fw-medium mb-1" style="font-size: 0.875rem;">Total Customers</p>
+                    <h3 class="fw-bold text-dark mb-0">@ViewBag.TotalCustomers</h3>
+                </div>
+                <div class="flex-shrink-0 bg-info bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-users text-info fs-5"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-arrow-trend-up me-1"></i> 5.1%</span>
+                <span class="text-muted ms-2" style="font-size: 0.75rem;">vs last month</span>
+            </div>
+           <div class="position-absolute bottom-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, #0ea5e9 0%, #38bdf8 100%);"></div>
+        </div>
+    </div>
+    <!-- Low Stock -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <div class="saas-card h-100 position-relative overflow-hidden">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <p class="text-muted fw-medium mb-1" style="font-size: 0.875rem;">Low Stock Alerts</p>
+                    <h3 class="fw-bold text-dark mb-0">@ViewBag.LowStock</h3>
+                </div>
+                <div class="flex-shrink-0 bg-danger bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center" style="width: 48px; height: 48px;">
+                    <i class="fa-solid fa-triangle-exclamation text-danger fs-5"></i>
+                </div>
+            </div>
+            <div class="d-flex align-items-center">
+                <span class="badge badge-soft-warning rounded-pill px-2 py-1"><i class="fa-solid fa-circle-exclamation me-1"></i> Requires Attention</span>
+            </div>
+            <div class="position-absolute bottom-0 start-0 w-100" style="height: 4px; background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-12 col-lg-8">
+        <div class="saas-card h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold mb-0">Category Distribution</h5>
+
+            </div>
+            <div style="height: 300px;">
+                <canvas id="categoryChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-4">
+        <div class="saas-card h-100">
+            <h5 class="fw-bold mb-4">Low Stock Items</h5>
+            <div class="table-responsive">
+                <table class="table table-borderless align-middle mb-0">
+                    <tbody>
+                        @foreach (var item in ViewBag.LowStockProducts)
+                        {
+                            <tr class="border-bottom">
+                                <td class="ps-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="bg-light rounded p-2 me-3">
+                                            <i class="fa-solid fa-box text-muted"></i>
+                                        </div>
+                                        <div>
+                                            <h6 class="mb-0 fw-medium">@item.ProductName</h6>
+                                            <small class="text-muted">@item.Category</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-end pe-0">
+                                    <span class="badge @(item.Quantity == 0 ? "bg-danger" : "bg-warning text-dark") rounded-pill">@item.Quantity left</span>
+                                </td>
+                            </tr>
+                        }
+                        @if(ViewBag.LowStockProducts.Count == 0)
+                        {
+                            <tr><td colspan="2" class="text-center text-muted py-4">All products are well stocked!</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="saas-card">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h5 class="fw-bold mb-0">Recent Orders</h5>
+        <a href="/Order" class="btn btn-sm btn-light border">View All</a>
+    </div>
+    <div class="table-modern table-responsive">
+        <table class="table mb-0">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var order in ViewBag.RecentOrders)
+                {
+                    <tr>
+                        <td class="fw-medium text-primary">#@order.Id</td>
+                        <td>
+                            @{
+                                var customer = QuickMart.Models.DataStore.Customers.FirstOrDefault(c => c.Id == order.CustomerId);
+                                <span>@(customer?.Name ?? "Unknown")</span>
+                            }
+                        </td>
+                        <td><span class="text-muted">@order.OrderDate.ToString("MMM dd, yyyy")</span></td>
+                        <td class="fw-medium">₹@order.TotalPrice.ToString("N2")</td>
+                        <td>
+                            @if (order.Status == "Completed")
+                            {
+                                <span class="badge badge-soft-success rounded-pill px-2 py-1"><i class="fa-solid fa-check-circle me-1"></i> Completed</span>
+                            }
+                            else if (order.Status == "Processing")
+                            {
+                                <span class="badge badge-soft-primary rounded-pill px-2 py-1"><i class="fa-solid fa-spinner me-1"></i> Processing</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-soft-warning rounded-pill px-2 py-1"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if(ViewBag.RecentOrders.Count == 0)
+                {
+                    <tr><td colspan="5" class="text-center text-muted py-4">No recent orders found.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const ctx = document.getElementById('categoryChart').getContext('2d');
+            const categories = @Html.Raw(Json.Serialize(ViewBag.Categories));
+            const counts = @Html.Raw(Json.Serialize(ViewBag.CategoryCounts));
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: categories,
+                    datasets: [{
+                        label: 'Products per Category',
+                        data: counts,
+                        backgroundColor: 'rgba(79, 70, 229, 0.8)',
+                        borderColor: 'rgb(79, 70, 229)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                borderDash: [2, 4],
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,55 @@
+@model QuickMart.Models.Customer
+@{
+    ViewData["Title"] = Model.Id == 0 ? "Add Customer" : "Edit Customer";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-icon me-3 shadow-sm bg-white border"><i class="fa-solid fa-arrow-left"></i></a>
+    <div>
+        <h1 class="page-title mb-0">@ViewData["Title"]</h1>
+        <p class="text-muted mb-0">Update customer personal information and contact details.</p>
+    </div>
+</div>
+
+<div class="row w-100 max-w-4xl mx-auto">
+    <div class="col-12 col-lg-8 mx-auto">
+        <div class="saas-card">
+            <form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post">
+                @if (Model.Id != 0)
+                {
+                    <input type="hidden" asp-for="Id" />
+                }
+                
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Personal Details</h5>
+                
+                <div class="mb-4">
+                    <label asp-for="Name" class="form-label fw-medium text-dark">Full Name</label>
+                    <input asp-for="Name" class="form-control bg-light border-0" required placeholder="e.g. Amit Kumar" />
+                </div>
+                
+                <div class="row g-4 mb-4">
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-medium text-dark">Email Address</label>
+                        <input asp-for="Email" type="email" class="form-control bg-light border-0" required placeholder="amit@example.com" />
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label fw-medium text-dark">Phone Number</label>
+                        <input asp-for="Phone" class="form-control bg-light border-0" required placeholder="98765 43210" />
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Address" class="form-label fw-medium text-dark">Mailing Address</label>
+                    <textarea asp-for="Address" class="form-control bg-light border-0" rows="3" required placeholder="Satellite, Ahmedabad, Gujarat 380015"></textarea>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 mt-5 border-top pt-4">
+                    <a asp-action="Index" class="btn btn-light px-4">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-4 shadow-sm">
+                        <i class="fa-solid fa-check me-2"></i> Save Customer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

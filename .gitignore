@@ -1,0 +1,44 @@
+## [Visual Studio]
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## [Visual Studio Code]
+.vscode/
+.history/
+*.code-workspace
+
+## [Build Results]
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+build/
+
+## [NuGet]
+packages/
+*.nupkg
+*.snupkg
+
+## [Environment Variables]
+.env
+.env.*
+
+## [User-specific files]
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## [OS-specific files]
+.DS_Store
+Thumbs.db
+
+## [QuickMart Specific]
+# If app_data.json is meant to be local data, we might want to ignore it. 
+# But for this project, it seems to be the primary data store, so I'll keep it.
+# app_data.json

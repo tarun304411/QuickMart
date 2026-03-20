@@ -1,0 +1,195 @@
+@model List<QuickMart.Models.CartItem>
+@{
+    ViewData["Title"] = "Your Shopping Cart";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <h1 class="page-title mb-1">Shopping Cart</h1>
+        <p class="text-muted mb-0">Review your items before checkout.</p>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-circle-check me-2"></i> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-2"></i> @TempData["ErrorMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (Model.Any())
+{
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="saas-card p-0 overflow-hidden">
+                <div class="table-modern table-responsive border-0">
+                    <table class="table mb-0 align-middle">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th class="text-center">Quantity</th>
+                                <th class="text-end">Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <div class="d-flex align-items-center">
+                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                            {
+                                                <img src="@item.ImageUrl" alt="@item.ProductName" class="rounded object-fit-cover me-3 shadow-sm" style="width: 50px; height: 50px; object-fit: cover;" />
+                                            }
+                                            else
+                                            {
+                                                <div class="bg-primary bg-opacity-10 rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                                    <i class="fa-solid fa-box text-primary"></i>
+                                                </div>
+                                            }
+                                            <span class="fw-bold text-dark">@item.ProductName</span>
+                                        </div>
+                                    </td>
+                                    <td class="fw-medium text-dark">₹@item.Price.ToString("N2")</td>
+                                    <td class="text-center fw-medium">
+                                        @item.Quantity
+                                    </td>
+                                    <td class="text-end fw-bold text-primary">₹@item.Total.ToString("N2")</td>
+                                    <td class="text-end">
+                                        <form asp-controller="Cart" asp-action="Remove" method="post" class="d-inline">
+                                            <input type="hidden" name="productId" value="@item.ProductId" />
+                                            <button type="submit" class="btn btn-sm btn-icon border shadow-sm text-danger" title="Remove" onclick="return confirm('Remove @item.ProductName from cart?');">
+                                                <i class="fa-solid fa-xmark"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="saas-card d-flex flex-column h-100">
+                <h5 class="fw-bold mb-4 border-bottom pb-3">Order Summary</h5>
+                <div class="d-flex justify-content-between mb-3 text-muted">
+                    <span>Subtotal</span>
+                    <span class="fw-medium text-dark">₹@Model.Sum(i => i.Total).ToString("N2")</span>
+                </div>
+                <div class="d-flex justify-content-between mb-3 text-muted">
+                    <span>Shipping</span>
+                    <span class="fw-medium text-success">Free</span>
+                </div>
+                <div class="d-flex justify-content-between mt-auto pt-4 border-top">
+                    <span class="fs-5 fw-bold text-dark">Total</span>
+                    <span class="fs-4 fw-bold text-primary">₹@Model.Sum(i => i.Total).ToString("N2")</span>
+                </div>
+                
+                <button type="button" class="btn btn-primary w-100 rounded-pill py-3 mt-4 fw-bold shadow hover-transform" data-bs-toggle="modal" data-bs-target="#paymentModal">
+                    Pay Now <i class="fa-solid fa-credit-card ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="saas-card text-center py-5">
+        <div class="mb-4">
+            <i class="fa-solid fa-cart-arrow-down text-primary opacity-50" style="font-size: 5rem;"></i>
+        </div>
+        <h4 class="fw-bold text-dark mb-3">Your cart is feeling lonely</h4>
+        <p class="text-muted mb-4">You haven't added anything to your cart yet. Discover some fresh products!</p>
+        <a asp-controller="Product" asp-action="Index" class="btn btn-primary rounded-pill px-4 shadow-sm">
+            Start Shopping <i class="fa-solid fa-store ms-2"></i>
+        </a>
+    </div>
+}
+
+<!-- Payment Modal -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-labelledby="paymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <div class="modal-header border-bottom-0 pb-0 pt-4 px-4">
+                <h5 class="modal-title fw-bold" id="paymentModalLabel">Choose Payment Method</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4 text-center">
+                <p class="text-muted mb-4">Complete your purchase of <strong class="text-dark">₹@Model.Sum(i => i.Total).ToString("N2")</strong></p>
+                
+                <form asp-controller="Cart" asp-action="Checkout" method="post" id="checkoutForm">
+                    <input type="hidden" name="paymentMethod" id="paymentMethod" value="Online" />
+                    
+                    <div class="d-flex gap-3 justify-content-center">
+                        <button type="button" class="btn btn-outline-primary payment-btn w-50 py-3 d-flex flex-column align-items-center rounded-4 border-2" data-method="Online" onclick="selectPayment('Online', this)">
+                            <i class="fa-solid fa-building-columns fs-2 mb-2"></i>
+                            <span class="fw-bold">Pay Online</span>
+                        </button>
+                        <button type="button" class="btn btn-outline-success payment-btn w-50 py-3 d-flex flex-column align-items-center rounded-4 border-2" data-method="Cash" onclick="selectPayment('Cash', this)">
+                            <i class="fa-solid fa-money-bill-wave fs-2 mb-2"></i>
+                            <span class="fw-bold">Cash on Delivery</span>
+                        </button>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-dark w-100 rounded-pill py-3 mt-4 fw-bold shadow-sm d-none" id="confirmPaymentBtn">
+                        Confirm Order <i class="fa-solid fa-check ms-2"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function selectPayment(method, element) {
+            // Set input value
+            document.getElementById('paymentMethod').value = method;
+            
+            // Handle active state
+            document.querySelectorAll('.payment-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // Show confirm button
+            var confirmBtn = document.getElementById('confirmPaymentBtn');
+            confirmBtn.classList.remove('d-none');
+            
+            if (method === 'Online') {
+                confirmBtn.classList.replace('btn-success', 'btn-primary');
+                confirmBtn.classList.replace('btn-dark', 'btn-primary');
+            } else {
+                confirmBtn.classList.replace('btn-primary', 'btn-success');
+                confirmBtn.classList.replace('btn-dark', 'btn-success');
+            }
+        }
+    </script>
+    
+    <style>
+        .hover-transform { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .hover-transform:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+        .payment-btn.active {
+            background-color: var(--bs-primary);
+            color: white;
+            border-color: var(--bs-primary) !important;
+        }
+        .btn-outline-success.active {
+            background-color: var(--bs-success);
+            color: white;
+            border-color: var(--bs-success) !important;
+        }
+    </style>
+}

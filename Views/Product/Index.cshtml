@@ -1,0 +1,239 @@
+@model List<QuickMart.Models.Product>
+@{
+    ViewData["Title"] = "Products";
+    var userRole = ViewBag.UserRole as string;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+    <div>
+        <h1 class="page-title mb-1">Products</h1>
+        @if (userRole == "Admin")
+        {
+            <p class="text-muted mb-0">Manage your store inventory and pricing.</p>
+        }
+        else
+        {
+             <p class="text-muted mb-0">Browse and discover our fresh products.</p>
+        }
+    </div>
+    <div class="d-flex gap-2">
+
+        @if (userRole == "Admin")
+        {
+            <a asp-action="Create" class="btn btn-primary d-flex align-items-center rounded-pill px-4 shadow-sm">
+                <i class="fa-solid fa-plus me-2"></i> Add Product
+            </a>
+        }
+    </div>
+</div>
+
+@if (userRole == "Admin")
+{
+    <div class="saas-card p-0 overflow-hidden">
+        <div class="table-modern table-responsive border-0">
+            <table class="table mb-0 align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 40px;">ID</th>
+                        <th>Product Details</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Supplier</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-muted">#@item.Id</td>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="bg-primary bg-opacity-10 rounded p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                        <i class="fa-solid fa-box text-primary"></i>
+                                    </div>
+                                    <span class="fw-medium text-dark">@item.ProductName</span>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-soft-primary rounded-pill">@item.Category</span></td>
+                            <td class="fw-medium text-dark">₹@item.Price.ToString("N2")</td>
+                            <td>
+                                @if (item.Quantity == 0)
+                                {
+                                    <span class="badge bg-danger rounded-pill">Out of Stock</span>
+                                }
+                                else if (item.Quantity < 10)
+                                {
+                                    <span class="badge badge-soft-warning rounded-pill px-2 py-1"><i class="fa-solid fa-circle-exclamation me-1"></i> @item.Quantity left</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-soft-success rounded-pill px-2 py-1">@item.Quantity available</span>
+                                }
+                            </td>
+                            <td class="text-muted text-sm">@item.Supplier</td>
+                            <td class="text-end">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-icon border shadow-sm text-primary me-1" title="Edit">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to delete this product?');">
+                                    <button type="submit" class="btn btn-sm btn-icon border shadow-sm text-danger" title="Delete">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="fa-solid fa-box-open fs-2 mb-3 d-block text-black-50"></i>
+                                No products found. Get started by adding a new product.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+else
+{
+    var categories = new[] { "Produce", "Dairy", "Beverages", "Snacks", "Bakery", "Pantry" };
+    
+    @foreach (var category in categories)
+    {
+        var categoryProducts = Model.Where(p => p.Category.Equals(category, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (categoryProducts.Any())
+        {
+            <div class="category-section mb-5">
+                <div class="d-flex align-items-center mb-3">
+                    <h2 class="fw-bold mb-0 text-dark">@category</h2>
+                    <div class="ms-3 flex-grow-1 border-bottom border-light"></div>
+                </div>
+                
+                <div class="row g-4">
+                    @foreach (var item in categoryProducts)
+                    {
+                        <div class="col-12 col-md-6 col-xl-4 col-xxl-3">
+                            <div class="saas-card h-100 d-flex flex-column position-relative overflow-hidden p-0 product-card shadow-sm border-0">
+                                <div class="bg-light text-center border-bottom border-light position-relative" style="height: 180px; overflow: hidden;">
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" alt="@item.ProductName" class="w-100 h-100 object-fit-cover" loading="lazy" />
+                                    }
+                                    else
+                                    {
+                                        <div class="d-flex align-items-center justify-content-center h-100">
+                                            <i class="fa-solid fa-basket-shopping fs-1 text-primary opacity-50"></i>
+                                        </div>
+                                    }
+                                </div>
+                                @if (item.Quantity < 10 && item.Quantity > 0)
+                                {
+                                    <span class="position-absolute top-0 end-0 m-3 badge bg-warning text-dark shadow-sm"><i class="fa-solid fa-fire me-1"></i> Running Low</span>
+                                }
+                                else if (item.Quantity == 0)
+                                {
+                                    <span class="position-absolute top-0 end-0 m-3 badge bg-danger shadow-sm">Sold Out</span>
+                                }
+                                
+                                <div class="p-4 flex-grow-1 d-flex flex-column">
+                                    <h5 class="fw-bold mb-3 text-dark">@item.ProductName</h5>
+                                    <div class="mt-auto pt-3 border-top border-light">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <span class="fs-4 fw-bold text-dark">₹@item.Price.ToString("N2")</span>
+                                            @if (item.Quantity > 0 && item.Quantity < 10)
+                                            {
+                                                <span class="text-warning fw-bold small"><i class="fa-solid fa-clock-rotate-left me-1"></i> Low Stock</span>
+                                            }
+                                        </div>
+                                        
+                                        @if (item.Quantity > 0)
+                                        {
+                                            <form asp-controller="Cart" asp-action="AddToCart" method="post" class="row g-2 align-items-center">
+                                                <input type="hidden" name="productId" value="@item.Id" />
+                                                <div class="col-4">
+                                                    <input type="number" name="quantity" class="form-control form-control-sm text-center border-2 border-light fw-bold" value="1" min="1" max="@item.Quantity" title="Quantity" />
+                                                </div>
+                                                <div class="col-8">
+                                                    <button type="submit" class="btn btn-sm btn-primary w-100 rounded-pill shadow-sm text-nowrap fw-bold py-2">
+                                                        <i class="fa-solid fa-cart-plus me-1"></i> Add
+                                                    </button>
+                                                </div>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-secondary w-100 rounded-pill py-2" disabled>Out of Stock</button>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+
+    var uncategorized = Model.Where(p => !categories.Contains(p.Category, StringComparer.OrdinalIgnoreCase)).ToList();
+    if (uncategorized.Any())
+    {
+        <div class="category-section mb-5">
+            <div class="d-flex align-items-center mb-3">
+                <h2 class="fw-bold mb-0 text-dark">Other Items</h2>
+                <div class="ms-3 flex-grow-1 border-bottom border-light"></div>
+            </div>
+            <div class="row g-4">
+                @foreach (var item in uncategorized)
+                {
+                    <div class="col-12 col-md-6 col-xl-4 col-xxl-3">
+                        @* Reuse similar card structure or create a partial *@
+                        <div class="saas-card h-100 d-flex flex-column position-relative overflow-hidden p-0 product-card shadow-sm border-0">
+                            @* ... similar card content ... *@
+                            <div class="bg-light text-center border-bottom border-light position-relative" style="height: 180px; overflow: hidden;">
+                                <img src="@item.ImageUrl" alt="@item.ProductName" class="w-100 h-100 object-fit-cover" />
+                            </div>
+                            <div class="p-4 flex-grow-1 d-flex flex-column">
+                                <h5 class="fw-bold mb-3 text-dark">@item.ProductName</h5>
+                                <div class="mt-auto pt-3 border-top border-light">
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <span class="fs-4 fw-bold text-dark">₹@item.Price.ToString("N2")</span>
+                                    </div>
+                                    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="row g-2 align-items-center">
+                                        <input type="hidden" name="productId" value="@item.Id" />
+                                        <div class="col-4">
+                                            <input type="number" name="quantity" class="form-control form-control-sm text-center border-2 border-light fw-bold" value="1" min="1" max="@item.Quantity" title="Quantity" />
+                                        </div>
+                                        <div class="col-8">
+                                            <button type="submit" class="btn btn-sm btn-primary w-100 rounded-pill shadow-sm text-nowrap fw-bold py-2">
+                                                <i class="fa-solid fa-cart-plus me-1"></i> Add
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="col-12 text-center py-5 saas-card text-muted">
+            <i class="fa-solid fa-face-frown fs-2 mb-3 d-block text-black-50"></i>
+            No products match your search. Try different keywords.
+        </div>
+    }
+    
+    <style>
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+        .category-section h2 { border-left: 4px solid var(--bs-primary); padding-left: 1rem; }
+    </style>
+}

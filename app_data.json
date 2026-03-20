@@ -1,0 +1,577 @@
+{
+  "Users": [
+    {
+      "Id": 1,
+      "Email": "admin@quickmart.com",
+      "Password": "admin123",
+      "Role": "Admin"
+    },
+    {
+      "Id": 2,
+      "Email": "amit@example.com",
+      "Password": "1234",
+      "Role": "Customer"
+    },
+    {
+      "Id": 3,
+      "Email": "tarun123@gmail.com",
+      "Password": "304411",
+      "Role": "Customer"
+    },
+    {
+      "Id": 4,
+      "Email": "sunil123@gmail.com",
+      "Password": "sunil123",
+      "Role": "Customer"
+    },
+    {
+      "Id": 5,
+      "Email": "arya123@gmail.com",
+      "Password": "arya123",
+      "Role": "Customer"
+    }
+  ],
+  "Products": [
+    {
+      "Id": 1,
+      "ProductName": "Organic Apples",
+      "Category": "Produce",
+      "Price": 120.00,
+      "Quantity": 100,
+      "Supplier": "Fresh Farms",
+      "ImageUrl": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-01T18:39:39.7303152+05:30"
+    },
+    {
+      "Id": 2,
+      "ProductName": "Fresh Paneer 500g",
+      "Category": "Dairy",
+      "Price": 250.00,
+      "Quantity": 50,
+      "Supplier": "Dairy Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1559561853-08451507cbe7?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-06T18:39:39.7303561+05:30"
+    },
+    {
+      "Id": 3,
+      "ProductName": "Whole Wheat Bread",
+      "Category": "Bakery",
+      "Price": 45.00,
+      "Quantity": 30,
+      "Supplier": "Daily Bakes",
+      "ImageUrl": "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-10T18:39:39.7303564+05:30"
+    },
+    {
+      "Id": 4,
+      "ProductName": "Basmati Rice 5kg",
+      "Category": "Pantry",
+      "Price": 850.00,
+      "Quantity": 39,
+      "Supplier": "Pantry Staples",
+      "ImageUrl": "https://images.unsplash.com/photo-1516684732162-798a0062be99?q=80\u0026w=600\u0026auto=format\u0026fit=crop",
+      "CreatedDate": "2026-03-09T18:39:39.7303567+05:30"
+    },
+    {
+      "Id": 5,
+      "ProductName": "Toor Dal 1kg",
+      "Category": "Pantry",
+      "Price": 180.00,
+      "Quantity": 4,
+      "Supplier": "Pantry Staples",
+      "ImageUrl": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-10T18:39:39.7303569+05:30"
+    },
+    {
+      "Id": 6,
+      "ProductName": "Farm Fresh Spinach",
+      "Category": "Produce",
+      "Price": 40.00,
+      "Quantity": 25,
+      "Supplier": "Fresh Farms",
+      "ImageUrl": "https://images.unsplash.com/photo-1576045057995-568f588f82fb?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-10T18:39:39.7303574+05:30"
+    },
+    {
+      "Id": 7,
+      "ProductName": "Almonds 250g",
+      "Category": "Pantry",
+      "Price": 350.00,
+      "Quantity": 15,
+      "Supplier": "NutriChoice",
+      "ImageUrl": "https://images.unsplash.com/photo-1508061253366-f7da158b6d46?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-08T18:39:39.7303586+05:30"
+    },
+    {
+      "Id": 8,
+      "ProductName": "Fresh Milk 1L",
+      "Category": "Dairy",
+      "Price": 65.00,
+      "Quantity": 60,
+      "Supplier": "Dairy Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 9,
+      "ProductName": "Bananas 1 Dozen",
+      "Category": "Produce",
+      "Price": 50.00,
+      "Quantity": 80,
+      "Supplier": "Fresh Farms",
+      "ImageUrl": "https://images.unsplash.com/photo-1481349518771-20055b2a7b24?q=80\u0026w=400\u0026auto=format\u0026fit=crop",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 10,
+      "ProductName": "Potatoes 2kg",
+      "Category": "Produce",
+      "Price": 80.00,
+      "Quantity": 120,
+      "Supplier": "Root Veggies",
+      "ImageUrl": "https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 11,
+      "ProductName": "Onions 2kg",
+      "Category": "Produce",
+      "Price": 100.00,
+      "Quantity": 149,
+      "Supplier": "Root Veggies",
+      "ImageUrl": "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?q=80\u0026w=600\u0026auto=format\u0026fit=crop",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 12,
+      "ProductName": "Tomatoes 1kg",
+      "Category": "Produce",
+      "Price": 60.00,
+      "Quantity": 89,
+      "Supplier": "Fresh Farms",
+      "ImageUrl": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 14,
+      "ProductName": "Butter 200g",
+      "Category": "Dairy",
+      "Price": 120.00,
+      "Quantity": 49,
+      "Supplier": "Dairy Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 15,
+      "ProductName": "Orange Juice 1L",
+      "Category": "Beverages",
+      "Price": 140.00,
+      "Quantity": 40,
+      "Supplier": "Juice Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 16,
+      "ProductName": "Olive Oil 1L",
+      "Category": "Pantry",
+      "Price": 950.00,
+      "Quantity": 20,
+      "Supplier": "Pantry Staples",
+      "ImageUrl": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 17,
+      "ProductName": "Coffee Powder 200g",
+      "Category": "Beverages",
+      "Price": 320.00,
+      "Quantity": 44,
+      "Supplier": "Morning Brew",
+      "ImageUrl": "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 18,
+      "ProductName": "Tea Leaves 500g",
+      "Category": "Beverages",
+      "Price": 450.00,
+      "Quantity": 34,
+      "Supplier": "Morning Brew",
+      "ImageUrl": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 19,
+      "ProductName": "Greek Yogurt 400g",
+      "Category": "Dairy",
+      "Price": 80.00,
+      "Quantity": 28,
+      "Supplier": "Dairy Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 20,
+      "ProductName": "Chocolate Biscuits",
+      "Category": "Snacks",
+      "Price": 40.00,
+      "Quantity": 150,
+      "Supplier": "Bakery Delights",
+      "ImageUrl": "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    },
+    {
+      "Id": 21,
+      "ProductName": "Crispy Potato Wafers",
+      "Category": "Snacks",
+      "Price": 30.00,
+      "Quantity": 179,
+      "Supplier": "Snack Co.",
+      "ImageUrl": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+      "CreatedDate": "2026-03-13T10:00:00+05:30"
+    }
+  ],
+  "Customers": [
+    {
+      "Id": 1,
+      "Name": "Amit Kumar",
+      "Email": "amit@example.com",
+      "Phone": "9876543210",
+      "Address": "Satellite, Ahmedabad",
+      "TotalOrders": 1
+    },
+    {
+      "Id": 2,
+      "Name": "Sneha Patel",
+      "Email": "sneha@example.com",
+      "Phone": "9765432109",
+      "Address": "Vastrapur, Ahmedabad",
+      "TotalOrders": 0
+    },
+    {
+      "Id": 3,
+      "Name": "Tarun Prajapati",
+      "Email": "tarun123@gmail.com",
+      "Phone": "9173593011",
+      "Address": "Estate Complex Isanpur",
+      "TotalOrders": 6
+    },
+    {
+      "Id": 4,
+      "Name": "Sunil",
+      "Email": "sunil123@gmail.com",
+      "Phone": "9275095862",
+      "Address": "isanpur",
+      "TotalOrders": 2
+    },
+    {
+      "Id": 5,
+      "Name": "Arya",
+      "Email": "arya123@gmail.com",
+      "Phone": "8787878787",
+      "Address": "isanpur",
+      "TotalOrders": 2
+    }
+  ],
+  "Orders": [
+    {
+      "Id": 1,
+      "CustomerId": 1,
+      "ProductId": 1,
+      "Quantity": 2,
+      "TotalPrice": 240.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-10T18:39:39.730831+05:30",
+      "Customer": {
+        "Id": 1,
+        "Name": "Amit Kumar",
+        "Email": "amit@example.com",
+        "Phone": "9876543210",
+        "Address": "Satellite, Ahmedabad",
+        "TotalOrders": 1
+      },
+      "Product": {
+        "Id": 1,
+        "ProductName": "Organic Apples",
+        "Category": "Produce",
+        "Price": 120.00,
+        "Quantity": 100,
+        "Supplier": "Fresh Farms",
+        "ImageUrl": "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-01T18:39:39.7303152+05:30"
+      }
+    },
+    {
+      "Id": 2,
+      "CustomerId": 3,
+      "ProductId": 4,
+      "Quantity": 1,
+      "TotalPrice": 850.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-11T18:39:46.0770618+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 4,
+        "ProductName": "Basmati Rice 5kg",
+        "Category": "Pantry",
+        "Price": 850.00,
+        "Quantity": 39,
+        "Supplier": "Pantry Staples",
+        "ImageUrl": "https://images.unsplash.com/photo-1516684732162-798a0062be99?q=80\u0026w=600\u0026auto=format\u0026fit=crop",
+        "CreatedDate": "2026-03-09T18:39:39.7303567+05:30"
+      }
+    },
+    {
+      "Id": 3,
+      "CustomerId": 3,
+      "ProductId": 5,
+      "Quantity": 1,
+      "TotalPrice": 180.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-11T18:39:50.7545102+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 5,
+        "ProductName": "Toor Dal 1kg",
+        "Category": "Pantry",
+        "Price": 180.00,
+        "Quantity": 4,
+        "Supplier": "Pantry Staples",
+        "ImageUrl": "https://images.unsplash.com/photo-1515543237350-b3eea1ec8082?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-10T18:39:39.7303569+05:30"
+      }
+    },
+    {
+      "Id": 4,
+      "CustomerId": 3,
+      "ProductId": 19,
+      "Quantity": 1,
+      "TotalPrice": 80.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-13T11:40:24.8961012+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 19,
+        "ProductName": "Greek Yogurt 400g",
+        "Category": "Dairy",
+        "Price": 80.00,
+        "Quantity": 28,
+        "Supplier": "Dairy Co.",
+        "ImageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 5,
+      "CustomerId": 3,
+      "ProductId": 18,
+      "Quantity": 1,
+      "TotalPrice": 450.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-13T11:40:24.8961621+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 18,
+        "ProductName": "Tea Leaves 500g",
+        "Category": "Beverages",
+        "Price": 450.00,
+        "Quantity": 34,
+        "Supplier": "Morning Brew",
+        "ImageUrl": "https://images.unsplash.com/photo-1558160074-4d7d8bdf4256?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 6,
+      "CustomerId": 3,
+      "ProductId": 11,
+      "Quantity": 1,
+      "TotalPrice": 100.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-13T12:15:53.4105861+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 11,
+        "ProductName": "Onions 2kg",
+        "Category": "Produce",
+        "Price": 100.00,
+        "Quantity": 149,
+        "Supplier": "Root Veggies",
+        "ImageUrl": "https://images.unsplash.com/photo-1618512496248-a07fe83aa8cb?q=80\u0026w=600\u0026auto=format\u0026fit=crop",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 7,
+      "CustomerId": 4,
+      "ProductId": 12,
+      "Quantity": 1,
+      "TotalPrice": 60.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-13T12:30:00.5356456+05:30",
+      "Customer": {
+        "Id": 4,
+        "Name": "Sunil",
+        "Email": "sunil123@gmail.com",
+        "Phone": "9275095862",
+        "Address": "isanpur",
+        "TotalOrders": 2
+      },
+      "Product": {
+        "Id": 12,
+        "ProductName": "Tomatoes 1kg",
+        "Category": "Produce",
+        "Price": 60.00,
+        "Quantity": 89,
+        "Supplier": "Fresh Farms",
+        "ImageUrl": "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 8,
+      "CustomerId": 4,
+      "ProductId": 21,
+      "Quantity": 1,
+      "TotalPrice": 30.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-13T12:30:00.5356491+05:30",
+      "Customer": {
+        "Id": 4,
+        "Name": "Sunil",
+        "Email": "sunil123@gmail.com",
+        "Phone": "9275095862",
+        "Address": "isanpur",
+        "TotalOrders": 2
+      },
+      "Product": {
+        "Id": 21,
+        "ProductName": "Crispy Potato Wafers",
+        "Category": "Snacks",
+        "Price": 30.00,
+        "Quantity": 179,
+        "Supplier": "Snack Co.",
+        "ImageUrl": "https://images.unsplash.com/photo-1566478989037-eec170784d0b?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 9,
+      "CustomerId": 5,
+      "ProductId": 14,
+      "Quantity": 1,
+      "TotalPrice": 120.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-15T12:00:42.6374935+05:30",
+      "Customer": {
+        "Id": 5,
+        "Name": "Arya",
+        "Email": "arya123@gmail.com",
+        "Phone": "8787878787",
+        "Address": "isanpur",
+        "TotalOrders": 2
+      },
+      "Product": {
+        "Id": 14,
+        "ProductName": "Butter 200g",
+        "Category": "Dairy",
+        "Price": 120.00,
+        "Quantity": 49,
+        "Supplier": "Dairy Co.",
+        "ImageUrl": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 10,
+      "CustomerId": 5,
+      "ProductId": 17,
+      "Quantity": 1,
+      "TotalPrice": 320.00,
+      "Status": "Completed",
+      "OrderDate": "2026-03-15T12:00:42.6374971+05:30",
+      "Customer": {
+        "Id": 5,
+        "Name": "Arya",
+        "Email": "arya123@gmail.com",
+        "Phone": "8787878787",
+        "Address": "isanpur",
+        "TotalOrders": 2
+      },
+      "Product": {
+        "Id": 17,
+        "ProductName": "Coffee Powder 200g",
+        "Category": "Beverages",
+        "Price": 320.00,
+        "Quantity": 44,
+        "Supplier": "Morning Brew",
+        "ImageUrl": "https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    },
+    {
+      "Id": 11,
+      "CustomerId": 3,
+      "ProductId": 19,
+      "Quantity": 1,
+      "TotalPrice": 80.00,
+      "Status": "Cancelled",
+      "OrderDate": "2026-03-15T15:37:56.3596702+05:30",
+      "Customer": {
+        "Id": 3,
+        "Name": "Tarun Prajapati",
+        "Email": "tarun123@gmail.com",
+        "Phone": "9173593011",
+        "Address": "Estate Complex Isanpur",
+        "TotalOrders": 6
+      },
+      "Product": {
+        "Id": 19,
+        "ProductName": "Greek Yogurt 400g",
+        "Category": "Dairy",
+        "Price": 80.00,
+        "Quantity": 28,
+        "Supplier": "Dairy Co.",
+        "ImageUrl": "https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format\u0026fit=crop\u0026w=400\u0026q=80",
+        "CreatedDate": "2026-03-13T10:00:00+05:30"
+      }
+    }
+  ]
+}

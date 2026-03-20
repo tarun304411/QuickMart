@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="container-fluid py-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold mb-1 tracking-tight">Contact Us</h2>
+            <p class="text-muted">We'd love to hear from you. Please reach out with any questions or feedback.</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6 mb-4">
+            <div class="saas-card h-100">
+                <h4 class="fw-bold mb-4">Send us a Message</h4>
+                <form onsubmit="event.preventDefault(); alert('Message sent successfully!'); this.reset();">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Name</label>
+                        <input type="text" class="form-control bg-light border-0" required placeholder="Tarun Prajapati">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Email Address</label>
+                        <input type="email" class="form-control bg-light border-0" required placeholder="tp@gmail.com">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-medium">Message</label>
+                        <textarea class="form-control bg-light border-0" rows="4" required placeholder="How can we help?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-medium shadow-sm">
+                        <i class="fa-regular fa-paper-plane me-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="saas-card h-100 bg-primary text-white border-0">
+                <h4 class="fw-bold mb-4 text-white">Contact Information</h4>
+                <p class="mb-4 text-white-50">Fill out the form and our team will get back to you within 24 hours.</p>
+                
+                <div class="d-flex align-items-center mb-4 mt-5">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 small text-white-50">Phone</p>
+                        <p class="mb-0 fw-medium">+91 91735 93011</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 small text-white-50">Email</p>
+                        <p class="mb-0 fw-medium">quickmarthelp@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="d-flex align-items-center">
+                    <div class="bg-white bg-opacity-10 p-3 rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 48px; height: 48px;">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <p class="mb-0 small text-white-50">Address</p>
+                        <p class="mb-0 fw-medium">Estate Complex<br>Isanpur, Ahmedabad, Gujarat</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

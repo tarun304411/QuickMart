@@ -1,0 +1,7 @@
+@model QuickMart.Models.Product
+@{
+    ViewData["Title"] = "Edit Product";
+    Layout = "_Layout";
+}
+
+@await Html.PartialAsync("Create", Model)

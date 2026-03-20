@@ -1,0 +1,185 @@
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var userRole = HttpContextAccessor.HttpContext?.Session.GetString("UserRole");
+    var userEmail = HttpContextAccessor.HttpContext?.Session.GetString("UserEmail");
+    if (string.IsNullOrEmpty(userRole))
+    {
+        Context.Response.Redirect("/Auth/Login");
+    }
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - QuickMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i class="fa-solid fa-basket-shopping text-primary"></i>
+                <span class="fs-4 fw-bold ms-2 tracking-tight">QuickMart</span>
+            </div>
+            <ul class="sidebar-nav">
+                @if (userRole == "Admin")
+                {
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Dashboard")" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Dashboard" ? "active" : "")">
+                            <i class="fa-solid fa-chart-pie"></i> Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Product")" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Product" ? "active" : "")">
+                            <i class="fa-solid fa-box-open"></i> Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Order")" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Order" ? "active" : "")">
+                            <i class="fa-solid fa-clipboard-list"></i> Orders
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Customer")" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Customer" ? "active" : "")">
+                            <i class="fa-solid fa-users"></i> Customers
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("Analytics", "Dashboard")" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "Analytics" ? "active" : "")">
+                            <i class="fa-solid fa-chart-line"></i> Analytics
+                        </a>
+                    </li>
+                }
+                else if (userRole == "Customer")
+                {
+                    <li class="nav-item">
+                        <a href="@Url.Action("Index", "Product")" class="nav-link @(ViewContext.RouteData.Values["Controller"]?.ToString() == "Product" ? "active" : "")">
+                            <i class="fa-solid fa-store"></i> Shop Products
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="@Url.Action("MyOrders", "Order")" class="nav-link @(ViewContext.RouteData.Values["Action"]?.ToString() == "MyOrders" ? "active" : "")">
+                            <i class="fa-solid fa-bag-shopping"></i> My Orders
+                        </a>
+                    </li>
+                }
+                <!-- Extra Pages removed and placed in topbar -->
+            </ul>
+            <div class="sidebar-footer">
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Navigation Bar -->
+            <header class="topbar">
+                <form asp-controller="Product" asp-action="Index" method="get" class="search-bar position-relative mb-0 me-auto">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" name="search" class="form-control" placeholder="Search products..." value="@Context.Request.Query["search"]" />
+                </form>
+                <div class="topbar-actions ms-auto d-flex align-items-center">
+                    <a href="@Url.Action("About", "Home")" class="text-decoration-none fw-medium me-3 text-muted shadow-sm hover-primary d-none d-md-block">About Us</a>
+                    <a href="@Url.Action("Contact", "Home")" class="text-decoration-none fw-medium me-4 text-muted shadow-sm hover-primary d-none d-md-block">Contact Us</a>
+                    
+                    <button class="btn btn-icon position-relative me-2" id="theme-toggle" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon dark-icon"></i>
+                        <i class="fa-solid fa-sun light-icon d-none"></i>
+                    </button>
+                    
+                    @if (userRole == "Customer")
+                    {
+                        var cartStr = HttpContextAccessor.HttpContext?.Session.GetString("UserCart");
+                        int cartCount = 0;
+                        if (!string.IsNullOrEmpty(cartStr)) {
+                            try {
+                                var cartList = System.Text.Json.JsonSerializer.Deserialize<System.Collections.Generic.List<QuickMart.Models.CartItem>>(cartStr);
+                                if (cartList != null) cartCount = cartList.Sum(c => c.Quantity);
+                            } catch { }
+                        }
+                        
+                        <a href="@Url.Action("Index", "Cart")" class="btn btn-icon position-relative me-2 text-dark" title="View Cart">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            @if (cartCount > 0)
+                            {
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary border border-light" style="font-size: 0.65rem;">
+                                    @cartCount
+                                </span>
+                            }
+                        </a>
+                    }
+                    
+
+                    <div class="user-profile dropdown">
+                        <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <div class="avatar">
+                                @userEmail?.Substring(0, 1).ToUpper()
+                            </div>
+                            <div class="ms-2 d-none d-md-block">
+                                <span class="d-block text-dark fw-medium" style="font-size: 0.875rem;">@userEmail</span>
+                                <span class="d-block text-muted" style="font-size: 0.75rem;">@userRole</span>
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 mt-2" aria-labelledby="userDropdown">
+                            <li><a class="dropdown-item py-2" href="#"><i class="fa-regular fa-user me-2"></i> Profile</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="@Url.Action("Logout", "Auth")"><i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Logout</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="content-wrapper">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toggleSwitch = document.getElementById('theme-toggle');
+            var body = document.body;
+            var currentTheme = localStorage.getItem('theme');
+            if (currentTheme) {
+                body.setAttribute('data-theme', currentTheme);
+                if (currentTheme === 'dark') {
+                    document.querySelector('.dark-icon').classList.add('d-none');
+                    document.querySelector('.light-icon').classList.remove('d-none');
+                }
+            }
+            if (toggleSwitch) {
+                toggleSwitch.addEventListener('click', function() {
+                    if (body.getAttribute('data-theme') === 'dark') {
+                        body.removeAttribute('data-theme');
+                        localStorage.setItem('theme', 'light');
+                        document.querySelector('.dark-icon').classList.remove('d-none');
+                        document.querySelector('.light-icon').classList.add('d-none');
+                    } else {
+                        body.setAttribute('data-theme', 'dark');
+                        localStorage.setItem('theme', 'dark');
+                        document.querySelector('.dark-icon').classList.add('d-none');
+                        document.querySelector('.light-icon').classList.remove('d-none');
+                    }
+                });
+            }
+            
+            var toastEl = document.getElementById('successToast');
+            if (toastEl) {
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

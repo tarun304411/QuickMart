@@ -1,0 +1,85 @@
+@model List<QuickMart.Models.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="page-title mb-1">Order History</h1>
+        <p class="text-muted mb-0">Track and view your past orders.</p>
+    </div>
+    <a asp-controller="Product" asp-action="Index" class="btn btn-primary rounded-pill px-4 shadow-sm">
+        <i class="fa-solid fa-bag-shopping me-2"></i> Continue Shopping
+    </a>
+</div>
+
+<div class="saas-card overflow-hidden p-0">
+    <div class="table-modern table-responsive border-0">
+        <table class="table mb-0 align-middle">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th class="text-center">Quantity</th>
+                    <th class="text-end">Total Price</th>
+                    <th>Order Date</th>
+                    <th>Status</th>
+                    <th class="text-end">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="fw-medium text-primary">#@item.Id</td>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="bg-light rounded me-3 d-flex align-items-center justify-content-center overflow-hidden" style="width: 40px; height: 40px;">
+                                    @if (item.Product != null && !string.IsNullOrEmpty(item.Product.ImageUrl))
+                                    {
+                                        <img src="@item.Product.ImageUrl" alt="@item.Product.ProductName" style="width: 100%; height: 100%; object-fit: cover;" />
+                                    }
+                                    else
+                                    {
+                                        <i class="fa-solid fa-box text-muted"></i>
+                                    }
+                                </div>
+                                <span class="fw-medium text-dark">@(item.Product?.ProductName ?? "Deleted Product")</span>
+                            </div>
+                        </td>
+                        <td class="text-center fw-medium">@item.Quantity</td>
+                        <td class="text-end fw-bold text-dark">₹@item.TotalPrice.ToString("N2")</td>
+                        <td class="text-muted">@item.OrderDate.ToString("MMM dd, yyyy HH:mm")</td>
+                        <td>
+                            @if (item.Status == "Completed")
+                            {
+                                <span class="badge badge-soft-success rounded-pill px-3 py-2"><i class="fa-solid fa-check-circle me-1"></i> Completed</span>
+                            }
+                            else if (item.Status == "Processing")
+                            {
+                                <span class="badge badge-soft-primary rounded-pill px-3 py-2"><i class="fa-solid fa-truck-fast me-1"></i> Processing</span>
+                            }
+                            else if (item.Status == "Cancelled")
+                            {
+                                <span class="badge badge-soft-warning bg-opacity-50 text-dark rounded-pill px-3 py-2"><i class="fa-solid fa-xmark me-1"></i> Cancelled</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-soft-warning rounded-pill px-3 py-2"><i class="fa-solid fa-clock me-1"></i> Pending</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="fa-solid fa-bag-shopping fs-2 mb-3 d-block text-black-50"></i>
+                            You haven't placed any orders yet. Start shopping!
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
